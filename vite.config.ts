@@ -9,10 +9,27 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages serves a project site from a sub-folder (https://<user>.github.io/<repo>/).
+// The GitHub workflow passes that folder in SITE_BASE; everywhere else the site lives at "/".
+const rawBase = process.env["SITE_BASE"] ?? "/";
+const base = `/${rawBase.replace(/^\/+|\/+$/g, "")}/`.replace(/^\/\/$/, "/");
+
 export default defineConfig({
+  vite: { base },
   tanstackStart: {
+    router: { basepath: base },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Every page is the same for all visitors, so each is written as a static HTML file at
+    // build time. That lets the site run on static hosting such as GitHub Pages.
+    pages: [
+      { path: "/" },
+      { path: "/about" },
+      { path: "/services" },
+      { path: "/projects" },
+      { path: "/contact" },
+    ],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });

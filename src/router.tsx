@@ -9,6 +9,10 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
+    // "/" normally; the repository sub-folder when built for GitHub Pages (see vite.config.ts).
+    basepath: import.meta.env.BASE_URL,
+    // Static hosts serve /about/ from about/index.html, so both /about and /about/ must render.
+    trailingSlash: "preserve",
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,

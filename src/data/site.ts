@@ -2,7 +2,7 @@
  * All website content lives in this one file.
  * Edit the text, lists and links here — the pages update automatically.
  */
-import profileAsset from "@/assets/profile.jpg.asset.json";
+import profilePhoto from "@/assets/profile.jpg";
 
 export const profile = {
   brand: "AbbasTechWorks",
@@ -12,7 +12,7 @@ export const profile = {
   subtitle: "Computer Engineering Student at UET Taxila",
   intro:
     "I design and build clean, fast websites, set up AI-powered automations that remove repetitive work, and turn circuit ideas into well-laid-out PCBs — bringing software and hardware together under one roof.",
-  photo: profileAsset.url,
+  photo: profilePhoto,
   location: "Taxila, Pakistan",
 };
 
