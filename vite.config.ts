@@ -16,6 +16,9 @@ const base = `/${rawBase.replace(/^\/+|\/+$/g, "")}/`.replace(/^\/\/$/, "/");
 
 export default defineConfig({
   vite: { base },
+  // Same output folders on every machine: without this, a build outside Lovable (GitHub Actions)
+  // writes to .output/public instead of dist/client, which the Pages workflow uploads.
+  nitro: { output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" } },
   tanstackStart: {
     router: { basepath: base },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -30,6 +33,6 @@ export default defineConfig({
       { path: "/projects" },
       { path: "/contact" },
     ],
-    prerender: { enabled: true, autoStaticPathsDiscovery: false },
+    prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false },
   },
 });
