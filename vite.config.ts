@@ -18,7 +18,13 @@ export default defineConfig({
   vite: { base },
   // Same output folders on every machine: without this, a build outside Lovable (GitHub Actions)
   // writes to .output/public instead of dist/client, which the Pages workflow uploads.
-  nitro: { output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" } },
+  // The preset is pinned because hosts such as Netlify make Nitro switch to their own preset,
+  // which names the server file differently, so the prerender step cannot find it and the build
+  // fails. Only the static pages in dist/client are published; the server bundle is build-only.
+  nitro: {
+    preset: "cloudflare-module",
+    output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" },
+  },
   tanstackStart: {
     router: { basepath: base },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

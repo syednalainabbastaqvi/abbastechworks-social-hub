@@ -32,7 +32,8 @@ use the editor.
 ## Site content
 - All editable site content (profile, contact, skills, services, experience, projects) lives in `src/data/site.ts`; section components in `src/components/site/` only render it. Why: the owner edits content through GitHub without touching layout code.
 
-## Static hosting (GitHub Pages)
+## Static hosting (GitHub Pages, Netlify)
+- `nitro.preset` stays pinned in `vite.config.ts` and Netlify publishes `dist/client` via `netlify.toml`; do not add `@netlify/vite-plugin-tanstack-start`. Why: a host-detected preset renames the server entry so prerendering fails, and the Netlify plugin would duplicate the TanStack/Nitro plugins the Lovable config registers.
 - `nitro.output` in `vite.config.ts` pins the build to `dist/client` and `dist/server`. Why: outside Lovable the default is `.output/public`, which the Pages workflow does not upload.
 - Every page is prerendered (`pages` in `vite.config.ts`) and `.github/workflows/deploy-github-pages.yml` publishes `dist/client`; add each new route to `pages` and to the workflow's page check. Why: GitHub Pages serves files only, no server rendering.
 - Keep the site free of server functions and server routes, and build root-relative URLs from `import.meta.env.BASE_URL`. Why: a project site is served from the `/<repo>/` sub-folder (`SITE_BASE`).
