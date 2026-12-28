@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo.png";
 import { profile, WHATSAPP_URL } from "@/data/site";
 
 export const navLinks = [
@@ -15,9 +16,14 @@ export const navLinks = [
 export function BrandMark({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <span className="grid size-9 place-items-center rounded-xl bg-gradient-brand text-base font-extrabold text-primary-foreground shadow-glow">
-        A
-      </span>
+      <img
+        src={logo}
+        alt=""
+        width={36}
+        height={36}
+        decoding="async"
+        className="size-9 shrink-0 rounded-xl shadow-glow"
+      />
       <span className="text-lg font-bold tracking-tight">
         Abbas<span className="text-gradient">TechWorks</span>
       </span>
